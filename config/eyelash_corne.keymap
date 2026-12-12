@@ -23,5 +23,5 @@
     LOUT1  LROW1                       &kp UP                        RROW1  ROUT1 \
     LOUT2  LROW2             &kp LEFT  &kp ENTER  &kp RIGHT          RROW2  ROUT2 \
     LOUT3  LROW3  &kp C_MUTE           &kp DOWN                      RROW3  ROUT3 \
-                  &sticky_hyper LG(LS(LA(LCTRL)))  LT2  LT1          RT1  RT2  &kp F13
+                  &sticky_hyper LG(LS(LA(LCTRL)))  LT2  LT1          RT1  RT2  &kp RGUI
 #include <aekeynox/selenium.keymap>
