@@ -1,5 +1,21 @@
 #include <dt-bindings/zmk/bt.h>
-// Redefining Selenium for the Eyelash Corne 48-key matrix
+// Selenium 2TK on the physical six-thumb Eyelash Corne.
+// Route the upstream 34-key TUCK/HOME bindings to the inner four positions.
+// The outer pair is independent of all Selenium layers.
+#define HT_TWO_THUMB_KEYS
+// Dedicated one-shot Hyper: do not change upstream sticky-key timing.
+/ {
+    behaviors {
+        sticky_hyper: sticky_hyper {
+            compatible = "zmk,behavior-sticky-key";
+            #binding-cells = <1>;
+            bindings = <&kp>;
+            release-after-ms = <2000>;
+            quick-release;
+            ignore-modifiers;
+        };
+    };
+};
 #define SELENIUM_KEYMAP_BINDINGS(LOUT1, LROW1, RROW1, ROUT1, \
                                  LOUT2, LROW2, RROW2, ROUT2, \
                                  LOUT3, LROW3, RROW3, ROUT3, \
@@ -7,5 +23,5 @@
     LOUT1  LROW1                       &kp UP                        RROW1  ROUT1 \
     LOUT2  LROW2             &kp LEFT  &kp ENTER  &kp RIGHT          RROW2  ROUT2 \
     LOUT3  LROW3  &kp C_MUTE           &kp DOWN                      RROW3  ROUT3 \
-                  LT1  LT2  LT3                      RT3  RT2  RT1
+                  &sticky_hyper LG(LS(LA(LCTRL)))  LT2  LT1          RT1  RT2  &kp F13
 #include <aekeynox/selenium.keymap>
